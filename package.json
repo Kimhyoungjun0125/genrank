@@ -1,0 +1,10 @@
+{
+  "name": "genrank-racecast",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GenRank.com 순위를 경주 중계 쇼츠 영상으로 만들어 주는 생성기",
+  "scripts": { "dev": "node --env-file-if-exists=.env server.js" },
+  "engines": { "node": ">=20.11" },
+  "license": "MIT"
+}
