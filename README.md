@@ -56,8 +56,13 @@ ffmpeg 와 python3, Gemini API 키가 필요합니다. 요청은 카테고리 �
 
 ## 배포
 
-Vercel 에 올리면 `public/` 은 정적 파일로, `api/` 는 서버 함수로 동작합니다.
-프로젝트 설정의 환경 변수에 `GENRANK_API_KEY` 를 넣습니다.
+Vercel 에 그대로 올라갑니다. `public/` 은 정적 파일로, `api/` 는 서버 함수로 동작합니다 (설정: `vercel.json`).
+
+1. Vercel 에서 이 저장소를 가져옵니다 (Import Git Repository).
+2. Environment Variables 에 `GENRANK_API_KEY` 를 넣습니다.
+3. Deploy 를 누릅니다. 빌드 단계는 없습니다.
+
+키를 넣지 않으면 예시 데이터로 움직이고 화면에 "예시 데이터"가 표시됩니다.
 
 ## 폴더
 
