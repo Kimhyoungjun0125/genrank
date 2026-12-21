@@ -18,88 +18,9 @@ await Promise.all(SPRITES.flatMap((n) => Array.from({ length: FRAMES[n] || 1 }, 
   im.src = `sprites/${n}${i}.png`;
 }))));
 
-let race = null, tl = null, raf = 0;
+let race = null, tl = null, raf = 0, voice = null;
 
-// ---------- 시간표와 대본 ----------
-const rk = (r) => (r == null ? 11 : Math.min(r, 11));
-const rankWord = (r) => (r == null ? '10위 밖' : `${r}위`);
-const wk = (s) => { const [, m, d] = s.split('-'); return `${+m}월 ${+d}일 주`; };
-const catName = (d) => d.category.name.replace(' (예시)', '');
-
-// 데이터에서 이번 경주의 이야깃거리를 찾는다. 숫자는 모두 받은 순위에서 센 것이다.
-function findStory(d) {
-  const n = d.weeks.length, last = n - 1;
-  const win = d.runners.find((r) => r.rank === 1) || d.runners[0];
-  let streak = 0;
-  for (let i = last; i >= 0 && win.ranks[i] === 1; i--) streak++;
-  // 지금 1위가 올라서기 직전까지 1위였던 선수와 그 연속 주 수
-  let prev = null, prevRun = 0;
-  const before = last - streak;
-  if (before >= 0) {
-    prev = d.runners.find((r) => r !== win && r.ranks[before] === 1) || null;
-    if (prev) { let i = before; while (i >= 0 && prev.ranks[i] === 1) { prevRun++; i--; } }
-  }
-  let climber = null;
-  for (const r of d.runners) {
-    if (r.ranks[0] == null || r.ranks[last] == null) continue;
-    const gain = r.ranks[0] - r.ranks[last];
-    if (gain > 0 && (!climber || gain > climber.gain)) climber = { r, gain };
-  }
-  let hook, kind;
-  if (prev && prevRun >= 3 && streak < n) { kind = 'upset'; hook = `최근 ${n}주 중 ${prevRun}주 1위였던 ${prev.name}, 자리를 내줬다`; }
-  else if (climber && climber.gain >= 3) { kind = 'climb'; hook = `${climber.r.name}, ${n}주 만에 ${climber.r.ranks[0]}위에서 ${climber.r.ranks[last]}위로`; }
-  else if (streak === n && n >= 3) { kind = 'reign'; hook = `${n}주 내내 1위, ${win.name}`; }
-  else { kind = 'plain'; hook = `이번 주 AI 추천 1위는 어디?`; }
-  return { win, streak, prev, prevRun, climber, hook, kind };
-}
-
-// AI 서비스마다 여섯 선수 가운데 누구를 가장 많이 언급했는지
-function aiPicks(d) {
-  return d.surfaces.filter((s) => s.trials > 0).slice(0, 6).map((s) => {
-    let best = null, tie = false;
-    for (const r of d.runners) {
-      const m = s.mentions[r.id] || 0;
-      if (!best || m > best.m) { best = { r, m }; tie = false; } else if (m === best.m) tie = true;
-    }
-    return { name: s.name, trials: s.trials, r: best.r, m: best.m, tie };
-  }).filter((p) => p.m > 0);
-}
-
-function buildTimeline(d) {
-  const n = d.weeks.length;
-  const seg = n > 1 ? Math.min(2.4, 17 / (n - 1)) : 0;
-  const story = findStory(d), picks = aiPicks(d);
-  const T0 = 4, T1 = T0 + Math.max(seg * (n - 1), 3), TP = T1 + 5.2, T2 = TP + (picks.length ? 5.5 : 0), T3 = T2 + 3.8;
-  const caps = [];
-  const leader0 = [...d.runners].sort((a, b) => rk(a.ranks[0]) - rk(b.ranks[0]))[0];
-  caps.push({ t: T0, text: `출발! 처음 선두는 ${leader0.name}` });
-  const boosts = [];
-  for (let i = 1; i < n; i++) {
-    let best = null;
-    for (const r of d.runners) {
-      const gain = rk(r.ranks[i - 1]) - rk(r.ranks[i]);
-      // 1위 탈환을 가장 먼저, 그다음 많이 오른 순서로 중계한다
-      const w = gain + (r.ranks[i] === 1 && gain > 0 ? 100 : 0);
-      if (gain > 0 && (!best || w > best.w)) best = { r, gain, w };
-    }
-    if (!best) continue;
-    const t = T0 + seg * (i - 1) + seg * 0.35;
-    boosts.push(t);
-    caps.push({ t, text: best.r.ranks[i] === 1 ? `${best.r.name}, ${rankWord(best.r.ranks[i - 1])}에서 선두로 나섭니다!` : `${best.r.name}, ${rankWord(best.r.ranks[i - 1])}에서 ${rankWord(best.r.ranks[i])}로 올라섭니다!` });
-  }
-  caps.push({ t: T1, text: `결승선 통과! 이번 주 1위는 ${story.win.name}` });
-  if (picks.length) {
-    // 단독 최다 언급이 가장 많이 겹친 선수
-    const cnt = new Map();
-    picks.filter((p) => !p.tie).forEach((p) => cnt.set(p.r, (cnt.get(p.r) || 0) + 1));
-    const [fav, k] = [...cnt.entries()].sort((a, b) => b[1] - a[1])[0] || [null, 0];
-    caps.push({ t: TP, text: k === picks.length ? `AI ${k}곳 모두, 최다 언급은 ${fav.name}` : k * 2 > picks.length ? `AI ${picks.length}곳 중 ${k}곳의 최다 언급은 ${fav.name}` : 'AI마다 가장 많이 언급한 곳이 달랐습니다' });
-  }
-  // 말이 겹치지 않게: 앞 자막과 1.6초 안쪽이면 뒤 자막을 뺀다 (결승 뒤 자막은 남긴다)
-  const keep = [];
-  for (const c of caps) { if (!keep.length || c.t - keep.at(-1).t >= 1.6 || c.t >= T1) keep.push(c); }
-  return { n, seg, T0, T1, TP, T2, T3, caps: keep, boosts, story, picks, win: story.win, lanes: [...d.runners].sort((a, b) => rk(a.ranks[0]) - rk(b.ranks[0]) || a.rank - b.rank) };
-}
+import { rk, wk, catName, buildTimeline } from './story.js';
 
 // ---------- 그리기 도구 ----------
 const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
@@ -189,7 +110,7 @@ function footer(d) {
 }
 function caption(tlx, t) {
   let c = null;
-  for (const k of tlx.caps) if (k.t <= t) c = k;
+  for (const k of tlx.caps) if (k.t <= t && !k.hidden) c = k;
   if (!c) return;
   const a = clamp((t - c.t) / 0.22, 0, 1), s = 0.9 + 0.1 * pop(a);
   const lines = wrap(c.text, 50, 880);
@@ -369,7 +290,12 @@ function sceneOutro(d, x, t) {
 }
 
 // ---------- 소리: 실로폰 배경음과 효과음을 즉석에서 만든다 ----------
-function score(ac, dest, x) {
+function score(ac, sink, x) {
+  // 소리가 깨지지 않게 마지막에 누르개를 건다. 목소리가 있으면 음악을 줄인다.
+  const out = ac.createDynamicsCompressor(), post = ac.createGain();
+  out.threshold.value = -10; out.knee.value = 6; out.ratio.value = 12; out.attack.value = 0.003; out.release.value = 0.15;
+  post.gain.value = 0.8; out.connect(post).connect(sink);
+  const dest = ac.createGain(); dest.gain.value = x.voiced ? 0.7 : 1; dest.connect(out);
   const note = (f, at, len = 0.35, vol = 0.12, type = 'triangle', to = 0) => {
     const o = ac.createOscillator(), g = ac.createGain();
     o.type = type; o.frequency.setValueAtTime(f, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + len);
@@ -392,6 +318,7 @@ function score(ac, dest, x) {
   x.boosts.forEach((b) => note(500, t0 + b, 0.28, 0.1, 'sawtooth', 1500));          // 추월 바람 소리
   [1046.5, 1318.5, 1568, 2093].forEach((f, i) => note(f, t0 + x.T1 + i * 0.12, 0.9, 0.16)); // 결승 팡파르
   x.picks.forEach((_, i) => note(scale[i % 6] * 2, t0 + x.TP + 0.4 + i * 0.18, 0.3, 0.1)); // 비교 막대
+  if (x.voiced) x.caps.forEach((c) => { const b = voice?.bufs[x.lines.findIndex((l) => l.at === c.at && l.i === c.i)]; if (!b) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = 0.9; src.connect(g).connect(out); src.start(t0 + c.t); });
   return t0;
 }
 
@@ -458,14 +385,27 @@ function listCats() {
   }));
   if (!show.length) $('cats').textContent = '찾는 카테고리가 없습니다. 다른 낱말로 찾아 보세요.';
 }
+// 미리 만들어 둔 중계 목소리. 대본 글이 지금 순위로 만든 대본과 똑같을 때만 쓴다.
+async function loadVoice(d) {
+  try {
+    const base = `voice/${d.category.key}/${d.week_start}/`;
+    const r = await fetch(base + 'manifest.json'); if (!r.ok) return null;
+    const m = await r.json(), want = buildTimeline(d).lines.map((l) => l.say);
+    if (m.lines.length !== want.length || m.lines.some((x, i) => x !== want[i])) return null;
+    const dec = new AudioContext();
+    const bufs = await Promise.all(m.files.map(async (f) => dec.decodeAudioData(await (await fetch(base + f)).arrayBuffer())));
+    dec.close();
+    return { bufs, durs: bufs.map((b) => b.duration) };
+  } catch { return null; }
+}
 async function load(key) {
   stop(); $('status').textContent = '순위를 불러오는 중입니다.';
   const r = await fetch(`/api/race?key=${encodeURIComponent(key)}`);
   const d = await r.json();
   if (!r.ok) { $('status').textContent = `순위를 불러오지 못했습니다: ${d.error}`; return; }
   if (d.runners.length < 3 || !d.weeks.length) { $('status').textContent = '이 카테고리는 순위에 오른 브랜드가 3곳보다 적어 경주를 만들 수 없습니다.'; return; }
-  race = d; tl = buildTimeline(d);
-  $('script').replaceChildren(...tl.caps.map((c) => Object.assign(document.createElement('li'), { textContent: c.text })));
+  race = d; voice = await loadVoice(d); tl = buildTimeline(d, voice?.durs);
+  $('script').replaceChildren(...tl.caps.map((c) => Object.assign(document.createElement('li'), { textContent: c.say })));
   const name = d.category.name.replace(' (예시)', '');
   $('desc').value = `이번 주 AI가 많이 추천한 ${name} 순위를 경주로 보여 드립니다. (${d.week_start} 주 기준)\n` +
     `AI 서비스가 답변에서 브랜드를 추천한 횟수를 모은 순위이며, 품질이나 판매 순위가 아닙니다.\n\n출처: GenRank.com\n#젠랭크 #GenRank`;
@@ -475,7 +415,7 @@ async function load(key) {
     .map((x) => `${x} #Shorts`);
   $('titles').replaceChildren(...titles.map((x) => Object.assign(document.createElement('li'), { textContent: `${x} (${[...x].length}자)` })));
   $('play').disabled = $('save').disabled = false;
-  $('status').textContent = `${wk(d.week_start)} 순위를 불러왔습니다. 영상 길이는 약 ${Math.round(tl.T3)}초입니다.`;
+  $('status').textContent = `${wk(d.week_start)} 순위를 불러왔습니다. 영상 길이는 약 ${Math.round(tl.T3)}초입니다. ${voice ? '중계 목소리가 들어갑니다.' : '이 카테고리는 아직 목소리가 없어 자막과 음악만 들어갑니다.'}`;
   listCats(); draw(1.5);
 }
 $('q').oninput = listCats;
@@ -489,4 +429,4 @@ try {
   all = c.categories; $('mockNote').hidden = !c.mock; listCats();
   if (all[0]) load(new URLSearchParams(location.search).get('key') || (all.find((x) => x.key === 'services-restaurant-brands') || all[0]).key);
 } catch (e) { $('status').textContent = `카테고리를 불러오지 못했습니다: ${e.message}`; }
-window.__race = { draw, record, get tl() { return tl; } }; // 점검용: 원하는 시각의 장면을 그려 본다
+window.__race = { draw, record, score, get tl() { return tl; } }; // 점검용: 원하는 시각의 장면을 그려 본다
