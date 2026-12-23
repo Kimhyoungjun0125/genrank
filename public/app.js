@@ -425,6 +425,7 @@ $('copy').onclick = async () => { await navigator.clipboard.writeText($('desc').
 
 try {
   const c = await (await fetch('/api/categories')).json();
+  c.categories = c.categories.filter((x) => !x.people); // 사람을 동물 선수로 세우지 않는다
   if (c.error) throw new Error(c.error);
   all = c.categories; $('mockNote').hidden = !c.mock; listCats();
   if (all[0]) load(new URLSearchParams(location.search).get('key') || (all.find((x) => x.key === 'services-restaurant-brands') || all[0]).key);

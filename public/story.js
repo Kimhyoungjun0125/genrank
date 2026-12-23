@@ -15,7 +15,8 @@ export function findStory(d) {
   const before = last - streak;
   if (before >= 0) {
     prev = d.runners.find((r) => r !== win && r.ranks[before] === 1) || null;
-    if (prev) { let i = before; while (i >= 0 && prev.ranks[i] === 1) { prevRun++; i--; } }
+    // 받은 주들 가운데 1위였던 주를 모두 센다(이어지지 않아도). "최근 n주 중 k주 1위"라는 말과 맞아야 한다.
+    if (prev) prevRun = prev.ranks.filter((x) => x === 1).length;
   }
   let climber = null;
   for (const r of d.runners) {

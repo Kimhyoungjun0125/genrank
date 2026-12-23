@@ -1,0 +1,463 @@
+{
+ "week": "2026-12-20",
+ "made": "2026-12-23T08:24:28.474Z",
+ "scanned": 127,
+ "source": "https://www.genrank.com",
+ "hot": [
+  {
+   "key": "services-events",
+   "name": "웨딩 및 이벤트 서비스",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "다이렉트 결혼준비, 지난주 19위에서 1위로. 지난주 1위 꾸까는 2위.",
+   "heat": 190,
+   "top3": [
+    "다이렉트 결혼준비",
+    "꾸까",
+    "서울 신라호텔"
+   ]
+  },
+  {
+   "key": "products-electronics",
+   "name": "전자기기 및 가젯",
+   "people": false,
+   "kind": "급상승",
+   "line": "갤럭시탭 S10 FE, 한 주 만에 27위에서 10위로.",
+   "heat": 176,
+   "top3": [
+    "Canon EOS R50",
+    "삼성 갤럭시 S26 울트라",
+    "Apple AirPods Pro 3"
+   ]
+  },
+  {
+   "key": "services-hosting",
+   "name": "호스팅, 클라우드 및 도메인",
+   "people": false,
+   "kind": "급상승",
+   "line": "Dothome, 한 주 만에 18위에서 8위로.",
+   "heat": 120,
+   "top3": [
+    "Cafe24",
+    "Gabia",
+    "Hostinger"
+   ]
+  },
+  {
+   "key": "content-youtube",
+   "name": "유튜브 채널",
+   "people": false,
+   "kind": "급상승",
+   "line": "지무비, 한 주 만에 16위에서 7위로.",
+   "heat": 112,
+   "top3": [
+    "숏박스",
+    "쯔양 (유튜브 채널)",
+    "DONA 도나"
+   ]
+  },
+  {
+   "key": "animals-pets",
+   "name": "기타 반려동물",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "사랑앵무, 지난주 2위에서 1위로. 지난주 1위 구피는 2위.",
+   "heat": 105,
+   "top3": [
+    "사랑앵무",
+    "구피",
+    "코카틸"
+   ]
+  },
+  {
+   "key": "places-cities",
+   "name": "도시 및 도심",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "전주, 지난주 2위에서 1위로. 지난주 1위 부산은 2위.",
+   "heat": 105,
+   "top3": [
+    "전주",
+    "부산",
+    "도쿄"
+   ]
+  },
+  {
+   "key": "concepts-philosophy",
+   "name": "철학 및 윤리",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "실존주의, 지난주 2위에서 1위로. 지난주 1위 유교는 3위.",
+   "heat": 105,
+   "top3": [
+    "실존주의",
+    "스토아 학파",
+    "유교"
+   ]
+  },
+  {
+   "key": "orgs-nonprofit",
+   "name": "비영리 및 NGO",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "굿네이버스 인터내셔날, 지난주 2위에서 1위로. 지난주 1위 초록우산은 2위.",
+   "heat": 105,
+   "top3": [
+    "굿네이버스 인터내셔날",
+    "초록우산",
+    "World Vision"
+   ]
+  },
+  {
+   "key": "concepts-art",
+   "name": "예술 및 디자인 이론",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "바우하우스 (학교), 지난주 2위에서 1위로. 지난주 1위 기능주의는 3위.",
+   "heat": 105,
+   "top3": [
+    "바우하우스 (학교)",
+    "모더니즘",
+    "기능주의"
+   ]
+  },
+  {
+   "key": "content-news",
+   "name": "뉴스 및 저널리즘",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "Reuters, 지난주 2위에서 1위로. 지난주 1위 MBC는 2위.",
+   "heat": 105,
+   "top3": [
+    "Reuters",
+    "MBC",
+    "매경"
+   ]
+  },
+  {
+   "key": "orgs-professional",
+   "name": "전문 협회",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "대한상공회의소, 지난주 2위에서 1위로. 지난주 1위 미국 전기전자학회는 2위.",
+   "heat": 105,
+   "top3": [
+    "대한상공회의소",
+    "미국 전기전자학회",
+    "전국경제인연합회"
+   ]
+  },
+  {
+   "key": "activities-spiritual",
+   "name": "영적 및 종교 활동",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "템플스테이, 지난주 2위에서 1위로. 지난주 1위 마음수련 메인센터는 3위.",
+   "heat": 105,
+   "top3": [
+    "템플스테이",
+    "템플스테이 휴식형",
+    "마음수련 메인센터"
+   ]
+  },
+  {
+   "key": "products-sports",
+   "name": "스포츠 및 아웃도어 장비",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "코베아, 지난주 2위에서 1위로. 지난주 1위 Salomon은 2위.",
+   "heat": 105,
+   "top3": [
+    "코베아",
+    "Salomon",
+    "Decathlon"
+   ]
+  },
+  {
+   "key": "places-realestate",
+   "name": "동네 및 주거 지역",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "세종시, 지난주 2위에서 1위로. 지난주 1위 신림은 2위.",
+   "heat": 105,
+   "top3": [
+    "세종시",
+    "신림",
+    "관악구"
+   ]
+  },
+  {
+   "key": "software-security",
+   "name": "보안 및 개인정보",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "후후, 지난주 2위에서 1위로. 지난주 1위 Bitwarden은 2위.",
+   "heat": 105,
+   "top3": [
+    "후후",
+    "Bitwarden",
+    "Microsoft Entra ID"
+   ]
+  },
+  {
+   "key": "software-extensions",
+   "name": "브라우저 확장 프로그램",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "uBlock Origin, 지난주 2위에서 1위로. 지난주 1위 Bitwarden은 2위.",
+   "heat": 105,
+   "top3": [
+    "uBlock Origin",
+    "Bitwarden",
+    "DeepL"
+   ]
+  },
+  {
+   "key": "digital-metaverse",
+   "name": "가상 세계 플랫폼",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "VRChat, 지난주 2위에서 1위로. 지난주 1위 Roblox는 2위.",
+   "heat": 105,
+   "top3": [
+    "VRChat",
+    "Roblox",
+    "Gather.town"
+   ]
+  },
+  {
+   "key": "software-marketing",
+   "name": "마케팅 및 영업 소프트웨어",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "Stibee, 지난주 2위에서 1위로. 지난주 1위 HubSpot CRM은 2위.",
+   "heat": 105,
+   "top3": [
+    "Stibee",
+    "HubSpot CRM",
+    "Pipedrive"
+   ]
+  },
+  {
+   "key": "software-industry",
+   "name": "산업별 전문 소프트웨어",
+   "people": false,
+   "kind": "1위 교체",
+   "line": "온하이, 지난주 2위에서 1위로. 지난주 1위 클래스업은 2위.",
+   "heat": 105,
+   "top3": [
+    "온하이",
+    "클래스업",
+    "의사랑"
+   ]
+  },
+  {
+   "key": "products-health",
+   "name": "건강 및 웰빙 제품",
+   "people": false,
+   "kind": "급상승",
+   "line": "Starkey, 한 주 만에 17위에서 9위로.",
+   "heat": 104,
+   "top3": [
+    "상쾌환",
+    "Phonak",
+    "Oticon"
+   ]
+  },
+  {
+   "key": "services-health",
+   "name": "의료 서비스",
+   "people": false,
+   "kind": "급상승",
+   "line": "세브란스, 한 주 만에 16위에서 8위로.",
+   "heat": 104,
+   "top3": [
+    "서울아산병원",
+    "서울대학교병원",
+    "삼성서울병원"
+   ]
+  },
+  {
+   "key": "services-pets",
+   "name": "반려동물 서비스",
+   "people": false,
+   "kind": "급상승",
+   "line": "21그램, 한 주 만에 16위에서 8위로.",
+   "heat": 104,
+   "top3": [
+    "와요 (WAYO) 펫시터",
+    "포포즈",
+    "펫포레스트"
+   ]
+  },
+  {
+   "key": "content-music",
+   "name": "음악 아티스트",
+   "people": false,
+   "kind": "급상승",
+   "line": "Arijit Singh, 한 주 만에 17위에서 10위로.",
+   "heat": 96,
+   "top3": [
+    "방탄소년단",
+    "임영웅",
+    "Bad Bunny"
+   ]
+  },
+  {
+   "key": "animals-wildlife",
+   "name": "야생 동물",
+   "people": false,
+   "kind": "급상승",
+   "line": "수마트라코뿔소, 한 주 만에 13위에서 7위로.",
+   "heat": 88,
+   "top3": [
+    "바키타",
+    "자바 코뿔소",
+    "북부흰코뿔소"
+   ]
+  },
+  {
+   "key": "people-business",
+   "name": "기업인 및 창업가",
+   "people": true,
+   "kind": "급상승",
+   "line": "이재용, 한 주 만에 12위에서 6위로.",
+   "heat": 88,
+   "top3": [
+    "엘론 머스크",
+    "젠슨 황",
+    "정주영"
+   ]
+  },
+  {
+   "key": "software-health",
+   "name": "건강 및 피트니스 앱",
+   "people": false,
+   "kind": "급상승",
+   "line": "삼성 헬스, 한 주 만에 12위에서 6위로.",
+   "heat": 88,
+   "top3": [
+    "굿닥",
+    "나이키 트레이닝 클럽",
+    "닥터나우"
+   ]
+  },
+  {
+   "key": "content-film",
+   "name": "영화 및 시네마",
+   "people": false,
+   "kind": "급상승",
+   "line": "로마 (Roma, 2018), 한 주 만에 11위에서 6위로.",
+   "heat": 80,
+   "top3": [
+    "센과 치히로의 행방불명",
+    "기생충",
+    "너의 이름은. (2016년 애니메이션 영화)"
+   ]
+  },
+  {
+   "key": "events-sports",
+   "name": "스포츠 이벤트",
+   "people": false,
+   "kind": "급상승",
+   "line": "KBO, 한 주 만에 14위에서 9위로.",
+   "heat": 80,
+   "top3": [
+    "서울마라톤",
+    "JTBC 서울마라톤 (마라톤 대회)",
+    "FIFA 월드컵"
+   ]
+  },
+  {
+   "key": "content-manga",
+   "name": "만화 및 라이트노벨",
+   "people": false,
+   "kind": "급상승",
+   "line": "강철의 연금술사, 한 주 만에 10위에서 5위로.",
+   "heat": 80,
+   "top3": [
+    "원피스",
+    "슬램덩크",
+    "약사의 혼잣말 (콘텐츠)"
+   ]
+  },
+  {
+   "key": "events-gaming",
+   "name": "게임 이벤트",
+   "people": false,
+   "kind": "급상승",
+   "line": "코믹월드, 한 주 만에 14위에서 9위로.",
+   "heat": 80,
+   "top3": [
+    "지스타",
+    "AGF",
+    "gamescom"
+   ]
+  },
+  {
+   "key": "places-sports",
+   "name": "스포츠 및 레크리에이션",
+   "people": false,
+   "kind": "급상승",
+   "line": "용평, 한 주 만에 14위에서 9위로.",
+   "heat": 80,
+   "top3": [
+    "제주",
+    "한강 자전거길",
+    "하이원리조트"
+   ]
+  },
+  {
+   "key": "people-health",
+   "name": "건강 및 웰빙",
+   "people": true,
+   "kind": "급상승",
+   "line": "Dr. Mark Hyman, 한 주 만에 12위에서 7위로.",
+   "heat": 80,
+   "top3": [
+    "닥터프렌즈",
+    "정신과의사 뇌부자들",
+    "Dr. Mike Varshavski"
+   ]
+  },
+  {
+   "key": "services-subscription",
+   "name": "멤버십 및 구독 박스",
+   "people": false,
+   "kind": "급상승",
+   "line": "집반찬연구소, 한 주 만에 14위에서 9위로.",
+   "heat": 80,
+   "top3": [
+    "쿠팡 와우",
+    "네이버 플러스",
+    "필리"
+   ]
+  },
+  {
+   "key": "activities-learning",
+   "name": "학습 및 스킬 개발",
+   "people": false,
+   "kind": "급상승",
+   "line": "사회복지사, 한 주 만에 14위에서 10위로.",
+   "heat": 72,
+   "top3": [
+    "Python",
+    "요양보호사",
+    "전기기능사"
+   ]
+  },
+  {
+   "key": "products-fashion",
+   "name": "패션 및 의류",
+   "people": false,
+   "kind": "급상승",
+   "line": "리바이스, 한 주 만에 13위에서 9위로.",
+   "heat": 72,
+   "top3": [
+    "유니클로",
+    "무신사 스탠다드",
+    "Cartier"
+   ]
+  }
+ ]
+}
