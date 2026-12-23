@@ -95,12 +95,24 @@ npm run snapshot
 
 ## 배포
 
-Vercel 에 그대로 올라갑니다. `public/` 은 정적 파일로, `api/` 는 서버 함수로 동작합니다 (설정: `vercel.json`).
+### AWS Amplify (지금 쓰는 곳)
 
-1. Vercel 에서 이 저장소를 가져옵니다 (Import Git Repository).
-2. Environment Variables 에 `GENRANK_API_KEY` 를 넣습니다.
-3. Deploy 를 누릅니다. 빌드 단계는 없습니다.
-4. 자기 도메인을 쓰면 `SITE_URL` 에 `https://도메인` 을 넣습니다. 사이트맵과 에이전트 안내문의 주소에 쓰입니다.
+`amplify.jsonc` 에 설정이 있습니다. `server.js` 가 화면, API, 정적 파일을 모두 내보냅니다. AWS CLI 최신 버전이 필요합니다.
+
+```bash
+aws amplifygen3 create --name <앱 이름>                       # 처음 한 번
+aws amplifygen3 var set GENRANK_API_KEY --secret -e preview -e production   # 값은 숨김 입력으로 넣습니다
+aws amplifygen3 deploy                                        # 미리보기 환경
+aws amplifygen3 deploy -e production                          # 정식 주소
+```
+
+보안 헤더(CSP 등)는 `server.js` 가 붙입니다.
+
+### Vercel
+
+`vercel.json` 으로도 그대로 올라갑니다. 저장소를 가져오고 Environment Variables 에 `GENRANK_API_KEY` 를 넣은 뒤 Deploy 를 누릅니다.
+
+자기 도메인을 쓰면 어느 쪽이든 `SITE_URL` 에 `https://도메인` 을 넣습니다. 사이트맵과 에이전트 안내문의 주소에 쓰입니다.
 
 ## 폴더
 

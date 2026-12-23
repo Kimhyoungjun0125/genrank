@@ -1,0 +1,11 @@
+{
+  // AWS Amplify Gen 3 배포 설정. 설치할 패키지가 없어 install 은 아무 일도 하지 않는다.
+  // API 키는 여기에 적지 않는다: aws amplifygen3 var set GENRANK_API_KEY --secret
+  "name": "cuesheet-genrank",
+  "deploy": {
+    "install": "true",
+    // 어댑터는 import 로 이어진 .js 만 담는다. 화면 파일(CSS, 그림, 목소리, hot.json)은 직접 복사해 넣는다.
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server.js && cp -R public/. .amplify/compute/default/app/public/",
+    "output_directory": ".amplify"
+  }
+}
